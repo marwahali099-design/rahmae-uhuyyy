@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodata Rahma Ali V8</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+ font-family:'Poppins',sans-serif;
+ background:linear-gradient(135deg,#ffd6eb,#e6ccff,#d0f0ff);
+ min-height:100vh;
+ overflow-x:hidden;
+ transition:.5s;
+}
+body.dark{
+ background:linear-gradient(135deg,#2a0845,#3f1d56,#1a2a40);
+ color:white;
+}
+.navbar{background:linear-gradient(45deg,#ff9ad5,#c77dff);}
+.card{
+ border-radius:25px;
+ background:rgba(255,255,255,0.85);
+ backdrop-filter:blur(10px);
+ box-shadow:0 15px 30px rgba(0,0,0,.2);
+ animation:fadeIn 1s ease;
+}
+body.dark .card{background:rgba(0,0,0,0.6);}
+.profile-img{
+ width:200px;height:200px;border-radius:50%;
+ object-fit:cover;border:6px solid #c77dff;
+ cursor:pointer;transition:.3s;
+}
+.profile-img:hover{transform:scale(1.1);box-shadow:0 0 25px #e6b3ff;}
+.btn-custom{
+ background:linear-gradient(45deg,#ff9ad5,#c77dff);
+ color:white;border:none;border-radius:30px;
+ padding:10px 25px;
+}
+.btn-custom:hover{transform:scale(1.1);}
+.skill-bar{background:#f3e5ff;border-radius:20px;overflow:hidden;margin-bottom:8px;}
+.skill-bar span{
+ display:block;height:12px;width:0;
+ background:linear-gradient(45deg,#ff9ad5,#c77dff);
+ animation:load 2s forwards;
+}
+@keyframes load{to{width:var(--w);}}
+.gallery img{
+ width:100%;border-radius:15px;
+ transition:.3s;cursor:pointer;
+}
+.gallery img:hover{transform:scale(1.05);}
+.typing{
+ border-right:3px solid #c77dff;
+ white-space:nowrap;overflow:hidden;width:0;
+ animation:typing 3s steps(10) forwards;
+}
+@keyframes typing{to{width:220px;}}
+.bubble{
+ position:fixed;bottom:-50px;border-radius:50%;
+ opacity:0.3;animation:rise linear infinite;
+}
+@keyframes rise{to{transform:translateY(-120vh);}}
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(30px);}
+ to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+ <source src="starla.mp3" type="audio/mpeg">
+</audio>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<a class="navbar-brand" href="#">Rahma Ali</a>
+<button class="navbar-toggler" data-toggle="collapse" data-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ml-auto">
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+<li class="nav-item"><button class="btn btn-light btn-sm ml-2" onclick="toggleDark()">🌙</button></li>
+</ul>
+</div>
+</nav>
+
+<br><br><br>
+
+<section id="about" class="py-5">
+<div class="container">
+<div class="card p-4">
+<div class="row align-items-center">
+
+<div class="col-md-4 text-center">
+<img src="" id="profileImage" class="profile-img">
+<input type="file" id="uploadFoto" accept="image/*" style="display:none;">
+<p>Klik foto untuk ganti</p>
+</div>
+
+<div class="col-md-8">
+<h3 class="typing">Rahma Ali</h3>
+<p>Pelajar • TKJ</p>
+<p><b>Sekolah:</b> SMK HS Agung</p>
+<p><b>Jurusan:</b> Teknik Komputer & Jaringan</p>
+<p><b>Hobi:</b> Menyanyi & Menari</p>
+<p><b>Cita-cita:</b> MUA</p>
+<p><b>Motto:</b> Berani bermimpi dan wujudkan</p>
+
+<button onclick="playMusic()" class="btn btn-custom mt-2">▶ Play Music</button>
+<button onclick="pauseMusic()" class="btn btn-custom mt-2">⏸ Pause Music</button>
+</div>
+
+</div>
+
+<hr>
+
+<section id="skills">
+<h4>Skills</h4>
+Make Up
+<div class="skill-bar"><span style="--w:80%"></span></div>
+Dance
+<div class="skill-bar"><span style="--w:70%"></span></div>
+Singing
+<div class="skill-bar"><span style="--w:60%"></span></div>
+</section>
+
+<hr>
+
+<section id="gallery">
+<h4>Gallery (Klik foto untuk ganti)</h4>
+<div class="row gallery">
+<div class="col-md-4 mb-3">
+<img src="" id="g1">
+<input type="file" id="u1" accept="image/*" style="display:none;">
+</div>
+<div class="col-md-4 mb-3">
+<img src="" id="g2">
+<input type="file" id="u2" accept="image/*" style="display:none;">
+</div>
+<div class="col-md-4 mb-3">
+<img src="" id="g3">
+<input type="file" id="u3" accept="image/*" style="display:none;">
+</div>
+</div>
+</section>
+
+<hr>
+
+<section id="kontak">
+<a href="https://instagram.com" class="btn btn-custom mt-2"><i class="bi bi-instagram"></i> Instagram</a>
+<a href="https://wa.me/628123456789" class="btn btn-custom mt-2"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+</section>
+
+</div>
+</div>
+</section>
+
+<footer class="text-center py-3" style="background:#c77dff;color:white;">
+© 2026 Rahma Ali • V8 Ultra Lock Gallery 💖💜💙
+</footer>
+
+<script>
+/* BUBBLE */
+for(let i=0;i<20;i++){
+ let bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.style.left=Math.random()*100+"vw";
+ bubble.style.width=bubble.style.height=20+Math.random()*40+"px";
+ bubble.style.background="pink";
+ bubble.style.animationDuration=5+Math.random()*10+"s";
+ document.body.appendChild(bubble);
+}
+
+/* DARK MODE */
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
+
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+function playMusic(){music.play();}
+function pauseMusic(){music.pause();}
+
+/* BLOK KLIK KANAN */
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+/* FOTO PROFIL TIDAK BISA HILANG */
+const profileImage=document.getElementById("profileImage");
+const uploadFoto=document.getElementById("uploadFoto");
+
+if(localStorage.getItem("profileImage")){
+ profileImage.src=localStorage.getItem("profileImage");
+}
+
+profileImage.onclick=()=>uploadFoto.click();
+uploadFoto.onchange=()=>{
+ const file=uploadFoto.files[0];
+ if(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+   profileImage.src=e.target.result;
+   localStorage.setItem("profileImage",e.target.result);
+  }
+  reader.readAsDataURL(file);
+ }
+}
+
+/* GALLERY TIDAK BISA KEHAPUS */
+function setGallery(imgId,inputId){
+ const img=document.getElementById(imgId);
+ const input=document.getElementById(inputId);
+
+ if(localStorage.getItem(imgId)){
+  img.src=localStorage.getItem(imgId);
+ }
+
+ img.setAttribute("draggable","false");
+ img.addEventListener("contextmenu", e=>e.preventDefault());
+
+ img.onclick=()=>input.click();
+
+ input.onchange=()=>{
+  const file=input.files[0];
+  if(file){
+   const reader=new FileReader();
+   reader.onload=e=>{
+    img.src=e.target.result;
+    localStorage.setItem(imgId,e.target.result);
+   }
+   reader.readAsDataURL(file);
+  }
+ }
+}
+
+setGallery("g1","u1");
+setGallery("g2","u2");
+setGallery("g3","u3");
+</script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
